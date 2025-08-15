@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futuristic Glass Login/Signup</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dropdown menu -->
+  <div class="dropdown" id="dropdown">
+      <button class="drop-btn" id="dropBtn">
+          Menu <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <ul class="dropdown-menu" id="dropMenu">
+          <li>Dashboard</li>
+          <li>Profile</li>
+          <li>Settings</li>
+          <li>Logout</li>
+      </ul>
+  </div>
+
+  <!-- Floating particles behind form -->
+  <div class="particles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Sliding Login/Signup Form -->
+  <div class="form-container">
+      <div class="form-slider" id="formSlider">
+          <!-- Login Form -->
+          <div class="form login-form">
+              <h2>Sign In</h2>
+              <input type="email" placeholder="Email" required>
+              <input type="password" placeholder="Password" required>
+              <button>Sign In</button>
+              <p class="toggle" onclick="toggleForm()">Don’t have an account? Sign Up</p>
+          </div>
+
+          <!-- Signup Form -->
+          <div class="form signup-form">
+              <h2>Sign Up</h2>
+              <input type="text" placeholder="Full Name" required>
+              <input type="email" placeholder="Email" required>
+              <input type="password" placeholder="Password" required>
+              <input type="password" placeholder="Confirm Password" required>
+              <button>Sign Up</button>
+              <p class="toggle" onclick="toggleForm()">Already have an account? Sign In</p>
+          </div>
+      </div>
+  </div>
+
+  <script>
+    // Toggle login/signup slider
+    function toggleForm() {
+      document.getElementById('formSlider').classList.toggle('shift');
+    }
+
+    // Dropdown toggle
+    const dropBtn = document.getElementById('dropBtn');
+    const dropMenu = document.getElementById('dropMenu');
+
+    dropBtn.addEventListener('click', () => {
+      dropMenu.classList.toggle('show');
+    });
+
+    // Close dropdown if click outside
+    window.addEventListener('click', e => {
+      if (!dropBtn.contains(e.target)) {
+        dropMenu.classList.remove('show');
+      }
+    });
+  </script>
+
+</body>
+</html>

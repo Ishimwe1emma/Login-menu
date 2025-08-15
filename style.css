@@ -1,0 +1,275 @@
+/* Body & animated gradient background */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: #0f2027;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(270deg, #0f2027, #203a43, #2c5364, #0f2027);
+  background-size: 800% 800%;
+  animation: gradientMove 20s linear infinite;
+  z-index: 0;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Dropdown menu top-right */
+.dropdown {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.drop-btn {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+  z-index: 11;
+}
+
+.drop-btn:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Dropdown menu hidden by default */
+.dropdown-menu {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background: rgba(255, 255, 255, 0.05); /* frosted glass base */
+  backdrop-filter: blur(14px);           /* blur for glass effect */
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 14px;
+  list-style: none;
+  min-width: 180px;
+  padding: 8px 0;
+  margin: 0;
+  opacity: 0;
+  transform: scale(0.8) translateY(-10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 11;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* Show dropdown */
+.dropdown-menu.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+/* Menu items */
+.dropdown-menu li {
+  padding: 12px 16px;
+  color: white;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+  border-radius: 8px;
+  margin: 4px 10px;
+}
+
+/* Glass hover effect on items */
+.dropdown-menu li:hover {
+  background: rgba(255, 255, 255, 0.15);  /* frosted highlight */
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 12px rgba(0,198,255,0.5); /* subtle neon glow */
+  transform: translateX(4px);
+  color: #00c6ff;
+}
+
+/* Optional shimmering sweep on hover */
+.dropdown-menu li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 150%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+  border-radius: 8px;
+}
+
+.dropdown-menu li:hover::after {
+  left: 150%;
+}
+
+/* Form container with shimmer + glass */
+.form-container {
+  width: 320px;
+  height: 440px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.2);
+  z-index: 5;
+}
+
+/* Shimmer sweep */
+.form-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: skewX(-25deg);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -75%; }
+  100% { left: 125%; }
+}
+
+/* Slider holding login/signup forms */
+.form-slider {
+  display: flex;
+  width: 640px;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Slide toggle */
+.form-slider.shift {
+  transform: translateX(-320px);
+}
+
+/* Individual forms */
+.form {
+  width: 320px;
+  padding: 40px 30px;
+  box-sizing: border-box;
+  color: white;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Inputs glow */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  transition: 0.3s;
+  box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+input::placeholder {
+  color: #ddd;
+}
+
+input:hover, input:focus {
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 0 12px rgba(0,198,255,0.7);
+}
+
+/* Buttons glow */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #00c6ff;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(0,198,255,0.5);
+}
+
+button:hover {
+  background: #0072ff;
+  box-shadow: 0 0 25px rgba(0,198,255,0.9);
+}
+
+/* Toggle text */
+.toggle {
+  margin-top: 15px;
+  cursor: pointer;
+  color: #ddd;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.toggle:hover {
+  color: #00c6ff;
+  text-shadow: 0 0 8px rgba(0,198,255,0.6);
+}
+
+/* Floating particles behind form */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.particles span {
+  position: absolute;
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: rgba(0,198,255,0.7);
+  border-radius: 50%;
+  animation: float 8s linear infinite;
+}
+
+.particles span:nth-child(1) { left: 10%; animation-duration: 5s; top: 20%; }
+.particles span:nth-child(2) { left: 25%; animation-duration: 7s; top: 40%; }
+.particles span:nth-child(3) { left: 40%; animation-duration: 6s; top: 10%; }
+.particles span:nth-child(4) { left: 55%; animation-duration: 8s; top: 30%; }
+.particles span:nth-child(5) { left: 70%; animation-duration: 5s; top: 50%; }
+.particles span:nth-child(6) { left: 85%; animation-duration: 7s; top: 15%; }
+.particles span:nth-child(7) { left: 60%; animation-duration: 6s; top: 60%; }
+.particles span:nth-child(8) { left: 35%; animation-duration: 5s; top: 70%; }
+.particles span:nth-child(9) { left: 20%; animation-duration: 8s; top: 35%; }
+.particles span:nth-child(10) { left: 50%; animation-duration: 6s; top: 80%; }
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  50% { transform: translateY(-100px) scale(1.3); opacity: 0.5; }
+  100% { transform: translateY(0) scale(1); opacity: 0.8; }
+}
